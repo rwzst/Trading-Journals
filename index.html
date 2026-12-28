@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Trading-Journal</title>
+<meta name="theme-color" content="#08090a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="view"></main>
+
+<dialog id="dlg">
+<form id="form">
+  <h2 id="dlgTitle"></h2>
+  <div class="row">
+    <label>Datum<input type="date" name="date" required></label>
+    <label>Uhrzeit<input type="time" name="time" required></label>
+  </div>
+  <label>Währungspaar<input name="pair" list="pairs" placeholder="EUR/USD" required maxlength="15" autocomplete="off"></label>
+  <datalist id="pairs"><option>EUR/USD<option>GBP/USD<option>USD/JPY<option>USD/CHF<option>AUD/USD<option>USD/CAD<option>GBP/JPY<option>EUR/GBP<option>XAU/USD</datalist>
+  <div class="row">
+    <label>Session<select name="session"><option>London</option><option>New York</option></select></label>
+    <label>Ergebnis<select name="result"><option value="win">Win</option><option value="loss">Loss</option></select></label>
+  </div>
+  <label>Gewinn oder Verlust in €<input type="number" name="amount" min="0" step="0.01" inputmode="decimal" required></label>
+  <label>Notiz (optional)<textarea name="note" rows="3"></textarea></label>
+  <div class="actions">
+    <button type="button" class="ghost" data-act="close">Abbrechen</button>
+    <button class="primary">Speichern</button>
+  </div>
+</form>
+</dialog>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script src="app.js"></script>
+</body>
+</html>
